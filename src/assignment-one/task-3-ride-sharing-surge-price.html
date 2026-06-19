@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3 | Ride sharing Price</title>
+</head>
+<body>
+    <h1>Rider Total Earning</h1>
+
+    <script>
+        let rides = [
+            {
+                passengerName: "Fahad",
+                distanceInKM : 5,
+                isSurgeZone : false
+            },
+            
+            {
+                passengerName: "Naeem",
+                distanceInKM : 3,
+                isSurgeZone : true
+            },
+            {
+                passengerName: "Hamna",
+                distanceInKM : 8,
+                isSurgeZone : false
+            },
+            {
+                passengerName: "Ayesha",
+                distanceInKM : 4,
+                isSurgeZone : true
+            },
+        ];
+        
+        const baseFarePrKM = 12;
+
+
+        function calculateDriverEarning(rides){
+            let totalEarning = 0;
+            if (Array.isArray(rides) !== true) {
+                return `Driver data not available`;
+                return;
+            }
+            for (let idx = 0; idx < rides.length; idx++) {
+                
+                if (rides[idx].isSurgeZone === true ) {
+                    totalEarning += rides[idx].distanceInKM * ( baseFarePrKM * 2); // double 2x the base fare and then multiple with total distance
+                }
+                else {
+                    totalEarning +=  rides[idx].distanceInKM * baseFarePrKM;
+                }
+            }
+
+            return `Total Rides Completed: ${rides.length} <br> <b> Total Gross Earnings: \$${totalEarning}`;
+            
+        }
+
+        document.write(`<p> ${calculateDriverEarning(rides)} </p>`);
+
+    </script>
+</body>
+</html>
