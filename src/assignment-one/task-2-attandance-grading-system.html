@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 | Attandence & Grade Tracking System</title>
+  </head>
+  <body>
+    <h1>Teacher Dashboard</h1>
+    <script>
+      //Student One Data
+      let studentOneAttandance = [1, 1, 1, 0, 1];
+      let studentOneTotalScore = 75;
+
+      // student two data
+
+      let studentTwoAttendance = [1, 0, 0, 1, 0];
+      let studentTwoTotalScore = 85;
+
+      // student three data
+
+      let studentThreeAttendance = [1, 1, 0, 1, 0];
+      let studentThreeTotalScore = 35;
+
+      // student four data
+
+      let studentFourAttendance = [0, 1, 0, 1, 0];
+      let studentFourTotalScore = 35;
+
+      function evaluateStudent(weekAttandace, totalScore) {
+        let dayPresent = 0;
+        let attendancePercentage = 0;
+        if (Array.isArray(weekAttandace) !== true) {
+          return "No attendance record available";
+        }
+        for (let idx = 0; idx < weekAttandace.length; idx++) {
+          if (weekAttandace[idx] === 1) {
+            dayPresent++;
+          }
+        }
+        attendancePercentage = (dayPresent / weekAttandace.length) * 100;
+
+        if (attendancePercentage >= 60 && totalScore >= 50) {
+          return `Passed: (Attendance: ${attendancePercentage}%, Score: ${totalScore})`;
+        } else {
+          if (attendancePercentage < 60 && totalScore < 50) {
+            return `Failed due to low score And Attendance. (Attendance: ${attendancePercentage}%, Score: ${totalScore})`;
+          } else if (totalScore < 50) {
+            return `Failed due to low score. (Attendance: ${attendancePercentage}%, Score: ${totalScore})`;
+          } else {
+            return `Failed due to low attendance. (Attendance: ${attendancePercentage}%, Score: ${totalScore})`;
+          }
+        }
+      }
+
+      document.write(
+        `<p> Student A: ${evaluateStudent(studentOneAttandance, studentOneTotalScore)}`,
+      );
+      document.write(
+        `<p> Student B: ${evaluateStudent(studentTwoAttendance, studentTwoTotalScore)}`,
+      );
+      document.write(
+        `<p> Student B: ${evaluateStudent(studentThreeAttendance, studentThreeTotalScore)}`,
+      );
+      document.write(
+        `<p> Student B: ${evaluateStudent(studentFourAttendance, studentFourTotalScore)}`,
+      );
+    </script>
+  </body>
+</html>
