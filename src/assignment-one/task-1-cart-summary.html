@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 1 | E Commerce Store Cart <Summary></Summary></title>
+    <style>
+        p {
+            color: blue;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to the cart Summary</h1>
+    <script>
+      const order = {
+        name: "Muhammad Zubair",
+        isPremiumMember: true,
+        cartTotal: 150,
+      };
+
+      const standardShippingFee = 15;
+      let totalPayement = 0;
+
+      function getCartSummary(user) {
+        let discountedPrice
+        if (user === null || user === undefined) {
+            document.write(`<p> No user founded </p>`);
+            return;
+        }
+
+        if (user?.isPremiumMember === true) {
+             discountedPrice = ( 10 / 100 ) * user?.cartTotal;
+
+             totalPayement = user?.cartTotal - discountedPrice;
+            
+            
+        }else {
+            totalPayement = user?.cartTotal + standardShippingFee;
+        }
+
+        document.write(`<h1> Receipt for  ${user?.name} </h1>`);
+        document.write(`<p> Cart Total price: <b> ${user?.cartTotal} </b></p>`);
+        document.write(`<p> Discount: <b>${user?.isPremiumMember === true  ? `\$ ${discountedPrice}  (10%) Disocunt + 0 shipping fee` : "No discount"} </b></p>`);
+        document.write(`<p> Total Amount Due:<b> \$${totalPayement} </b> </p>`);
+      }
+
+      getCartSummary(order)
+    </script>
+  </body>
+</html>
